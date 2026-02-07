@@ -34,9 +34,32 @@ function getComputerChoice() {
 Prompt for input. Options are rock, paper, scissors.
 */
 function getHumanChoice() {
-    const choice = prompt("Choose rock/paper/scissors!")
+    const choice = prompt("Choose rock/paper/scissors!").toLowerCase()
     if (choice =='rock' ||choice =='scissors' ||choice =='paper') {
         return choice
     } 
 }
 // console.log(getHumanChoice());
+
+//Create score variables to keep track. make them global
+let humanScore = 0, computerScore = 0;
+
+/* Play round function
+2 arguments - humanchoice and computerchoice.
+determine the winner and print to console.
+increment score based on who won.
+
+logic = paper beats rock; rock beats scissors, scissors beats paper
+if human choice is paper and computer choice is rock, then human wins.
+console.log(you win, paper beats rock).
+
+*/
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice == 'rock' && computerChoice == 'rock') {
+        console.log("it's a tie");
+    } else if (humanChoice == 'scissors' && computerChoice == 'rock') {
+        console.log("You lose. rock beats scissors");
+    } else if (humanChoice == 'paper' && computerChoice == 'rock') {
+        console.log("You win. paper beats rock");
+    } //next set of results below
+}
