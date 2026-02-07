@@ -34,6 +34,9 @@ function getComputerChoice() {
 Prompt for input. Options are rock, paper, scissors.
 */
 function getHumanChoice() {
-    return prompt("Choose rock/paper/scissors!")
+    const choice = prompt("Choose rock/paper/scissors!")
+    if (choice =='rock' ||choice =='scissors' ||choice =='paper') {
+        return choice
+    } 
 }
-// console.log(choice);
+// console.log(getHumanChoice());
