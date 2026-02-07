@@ -55,11 +55,36 @@ console.log(you win, paper beats rock).
 
 */
 function playRound(humanChoice, computerChoice) {
+    // computer choice is rock
     if (humanChoice == 'rock' && computerChoice == 'rock') {
-        console.log("it's a tie");
+        console.log("It's a tie");
     } else if (humanChoice == 'scissors' && computerChoice == 'rock') {
         console.log("You lose. rock beats scissors");
+        computerScore++;
     } else if (humanChoice == 'paper' && computerChoice == 'rock') {
         console.log("You win. paper beats rock");
-    } //next set of results below
+        humanScore++;
+    } //computer choice is paper
+    else if (humanChoice == 'rock' && computerChoice == 'paper') {
+        console.log("You lose. paper beats rock");
+        computerScore++;
+    } else if (humanChoice == 'scissors' && computerChoice == 'paper') {
+        console.log("You win. scissors beats paper");
+        humanScore++;
+    } else if (humanChoice == 'paper' && computerChoice == 'paper') {
+        console.log("it's a tie");
+    } //computer choice is scissors
+    else if (humanChoice == 'rock' && computerChoice == 'scissors') {
+        console.log("You win. rock beats scissors");
+        humanScore++;
+    } else if (humanChoice == 'scissors' && computerChoice == 'scissors') {
+        console.log("it's a tie");
+    } else if (humanChoice == 'paper' && computerChoice == 'scissors') {
+        console.log("You lose. scissors beats paper");
+        computerScore++;
+    }
 }
+
+// playRound(getHumanChoice(),getComputerChoice());
+// console.log("human score is" + humanScore);
+// console.log("computer score is " + computerScore);
