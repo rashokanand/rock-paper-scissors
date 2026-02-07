@@ -29,3 +29,11 @@ function getComputerChoice() {
 
 }
 // console.log(getComputerChoice());
+
+/* Get human choice function:
+Prompt for input. Options are rock, paper, scissors.
+*/
+function getHumanChoice() {
+    return prompt("Choose rock/paper/scissors!")
+}
+// console.log(choice);
