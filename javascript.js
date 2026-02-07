@@ -88,3 +88,6 @@ function playRound(humanChoice, computerChoice) {
 // playRound(getHumanChoice(),getComputerChoice());
 // console.log("human score is" + humanScore);
 // console.log("computer score is " + computerScore);
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+playRound(humanSelection, computerSelection);
