@@ -12,34 +12,36 @@ function getComputerChoice() {
 }
 
 let humanScore = 0, computerScore = 0;
+const results = document.querySelector(".results");
+const choices = document.querySelector(".choices");
 
 function playRound(humanChoice, computerChoice) {
     // computer choice is rock
     if (humanChoice == 'rock' && computerChoice == 'rock') {
-        console.log("It's a tie");
+        results.textContent = "It's a tie";
     } else if (humanChoice == 'scissors' && computerChoice == 'rock') {
-        console.log("You lose. rock beats scissors");
+        results.textContent = "You lose. rock beats scissors";
         computerScore++;
     } else if (humanChoice == 'paper' && computerChoice == 'rock') {
-        console.log("You win. paper beats rock");
+        results.textContent = "You win. paper beats rock";
         humanScore++;
     } //computer choice is paper
     else if (humanChoice == 'rock' && computerChoice == 'paper') {
-        console.log("You lose. paper beats rock");
+        results.textContent = "You lose. paper beats rock";
         computerScore++;
     } else if (humanChoice == 'scissors' && computerChoice == 'paper') {
-        console.log("You win. scissors beats paper");
+        results.textContent = "You win. scissors beats paper";
         humanScore++;
     } else if (humanChoice == 'paper' && computerChoice == 'paper') {
-        console.log("it's a tie");
+        results.textContent = "it's a tie";
     } //computer choice is scissors
     else if (humanChoice == 'rock' && computerChoice == 'scissors') {
-        console.log("You win. rock beats scissors");
+        results.textContent = "You win. rock beats scissors";
         humanScore++;
     } else if (humanChoice == 'scissors' && computerChoice == 'scissors') {
-        console.log("it's a tie");
+        results.textContent = "it's a tie";
     } else if (humanChoice == 'paper' && computerChoice == 'scissors') {
-        console.log("You lose. scissors beats paper");
+        results.textContent = "You lose. scissors beats paper";
         computerScore++;
     }
 }
@@ -50,9 +52,11 @@ const buttons = document.querySelectorAll(".options button");
 buttons.forEach(
     (button) => {
         button.addEventListener("click", (e) => {
-            
+
             const humanChoice = e.target.value;
+            choices.textContent = "Your Choice: " + humanChoice;
             const computerChoice = getComputerChoice();
+            choices.textContent += " and computer's choice: " + computerChoice;
             playRound(humanChoice, computerChoice);
         })
     }
