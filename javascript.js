@@ -98,13 +98,6 @@ function playGame() {
         playRound(getHumanChoice(),getComputerChoice());
     }
 
-    //play round for 5 times
-    executeRound();
-    executeRound();
-    executeRound();
-    executeRound();
-    executeRound();
-
     // print final scores of human and computer
     console.log("Your score is: " + humanScore);
     console.log("The computer's score is " + computerScore);
