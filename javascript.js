@@ -18,6 +18,7 @@ const choices = document.querySelector(".choices");
 const runningTotals = document.createElement("p");
 choices.parentNode.appendChild(runningTotals);
 
+
 function playRound(humanChoice, computerChoice) {
     // computer choice is rock
     if (humanChoice == 'rock' && computerChoice == 'rock') {
@@ -55,6 +56,7 @@ const buttons = document.querySelectorAll(".options button");
 buttons.forEach(
     (button) => {
         button.addEventListener("click", (e) => {
+            finalMsg.remove();
 
             const humanChoice = e.target.value;
             choices.textContent = "Your Choice: " + humanChoice;
@@ -63,9 +65,20 @@ buttons.forEach(
             playRound(humanChoice, computerChoice);
 
             runningTotals.textContent = `Your score: ${humanScore}; Computer score: ${computerScore}`
+
+            if (humanScore == 5 || computerScore == 5) {
+                runningTotals.textContent += (humanScore == 5)? " You win!": " Computer wins!";
+                humanScore = 0, computerScore = 0;
+
+                runningTotals.parentNode.appendChild(finalMsg);
+            }
+            
         })
     }
 )
+
+const finalMsg = document.createElement("h2");
+finalMsg.textContent = "Game Over! Play again?";
 
 
 // playGame();
