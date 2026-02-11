@@ -72,18 +72,20 @@ function playGame() {
         }
     }
 
-    /* play 5 rounds and print the scores.
-    write a function to take humanChoice and computerChoice and pass to playRound
-    */
-
-    function executeRound() {
-        playRound(getHumanChoice(),getComputerChoice());
-    }
 
     // print final scores of human and computer
     console.log("Your score is: " + humanScore);
     console.log("The computer's score is " + computerScore);
 
 }
+
+const buttons = document.querySelectorAll(".options button");
+// console.log(buttons);
+buttons.forEach(
+    (button) => {
+        button.addEventListener("click", (e) => console.log(e.target.value))
+    }
+)
+
 
 // playGame();
