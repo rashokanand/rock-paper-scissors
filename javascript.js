@@ -46,10 +46,15 @@ function playRound(humanChoice, computerChoice) {
 
 
 const buttons = document.querySelectorAll(".options button");
-// console.log(buttons);
+// event.target.value is the humanChoice
 buttons.forEach(
     (button) => {
-        button.addEventListener("click", (e) => console.log(e.target.value))
+        button.addEventListener("click", (e) => {
+            
+            const humanChoice = e.target.value;
+            const computerChoice = getComputerChoice();
+            playRound(humanChoice, computerChoice);
+        })
     }
 )
 
