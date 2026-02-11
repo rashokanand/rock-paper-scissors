@@ -15,6 +15,9 @@ let humanScore = 0, computerScore = 0;
 const results = document.querySelector(".results");
 const choices = document.querySelector(".choices");
 
+const runningTotals = document.createElement("p");
+choices.parentNode.appendChild(runningTotals);
+
 function playRound(humanChoice, computerChoice) {
     // computer choice is rock
     if (humanChoice == 'rock' && computerChoice == 'rock') {
@@ -58,6 +61,8 @@ buttons.forEach(
             const computerChoice = getComputerChoice();
             choices.textContent += " and computer's choice: " + computerChoice;
             playRound(humanChoice, computerChoice);
+
+            runningTotals.textContent = `Your score: ${humanScore}; Computer score: ${computerScore}`
         })
     }
 )
